@@ -1,68 +1,93 @@
 # 2zer011-slide
-Slide HTML chạy GitHub Pages. Không build, không thư viện, ES5 thuần (chạy Win 7 / trình duyệt cũ).
 
-## Bật Pages
-Settings → Pages → Deploy from branch → `main` / `(root)`.
-Mở: `https://<user>.github.io/2zer011-slide/`
+> **Yêu cầu gốc (AI đọc kỹ):**
+> "Chào, tôi được thuê làm pptx, hãy làm cho tôi 1 repo github sử dụng github pagse để thuyết trình và tôi 20t"
+
+Slide HTML chạy trên GitHub Pages. Không build, không thư viện, ES5 thuần (chạy được trên trình duyệt cũ / Win 7).
+
+## Dành cho AI: đọc file rồi THÊM nội dung
+1. Đọc README này, `index.html`, `decks/dia-chuyen-de-10a8-bai-10-1-phan-iii.html`, `assets/engine.css`, `assets/engine.js`.
+2. Chỉ thêm nội dung được yêu cầu. **Không sửa** engine, các deck khác hay phần không liên quan.
+3. Giữ ES5 (`var`, `function`, không arrow, không `let/const`, không `fetch`), không thêm thư viện hay CDN.
+4. Xong thì xuất lại zip + báo cáo đã làm gì / còn thiếu gì.
+
+### Thêm slide vào deck
+Thêm `<section class="slide">...</section>` vào **giữa** slide mở đầu và slide kết thúc (chỗ có comment `NỘI DUNG`).
+Mẫu slide nội dung:
+```html
+<section class="slide">
+  <p class="kick fx">Phần III</p>
+  <h2 class="fx d1">Tiêu đề slide</h2>
+  <ul>
+    <li data-step>Ý thứ nhất (hiện khi bấm)</li>
+    <li data-step>Ý thứ hai</li>
+  </ul>
+</section>
+```
+- `data-step`: hiện dần theo từng lần bấm. `fx` + `d1..d4`: hiệu ứng xuất hiện khi vào slide.
+- Class có sẵn: `.kick` (nhãn nhỏ), `.sub`, `.meta`, `.rule` (gạch trang trí). Khung 1280×720, tự co theo màn hình.
+
+### Thêm deck mới
+Copy `decks/dia-chuyen-de-10a8-bai-10-1-phan-iii.html`, sửa nội dung, rồi thêm 1 thẻ `<a class="d">` vào tab "Thuyết trình web" trong `index.html`.
+
+### Tab Tải về
+Bỏ file (pptx, pdf...) vào `downloads/`, thêm thẻ `<a class="d" href="downloads/..." download>` vào `<div id="dl">` trong `index.html` (xem comment ví dụ), xóa khối `#dl-empty` khi đã có file.
+
+## Hiệu ứng (`assets/fx.css`) — chuẩn PPT
+Chỉ dùng hiệu ứng PowerPoint có sẵn để sau này dựng pptx không lệch. Không blur, canvas, WebGL, parallax, pháo hoa.
+| Web | PowerPoint |
+|---|---|
+| Chuyển slide mặc định (mờ 0.5s) | Transition **Fade** 0.5s |
+| `data-t="wipe"` | Transition **Wipe** (từ trái) 0.6s |
+| `.fx` + `d1..d4` (bay lên 30px + hiện, 0.5s, cách nhau 0.2s) | **Float In / Rise Up**, After Previous, delay 0.2s·n |
+| `.rule.fx` | **Wipe** từ trái 0.5s |
+| `data-step` (mỗi lần bấm) | **Fade + Float In** 0.5s, On Click |
+| Địa cầu: nét hiện dần, vệ tinh bay quanh vòng tròn | **Fade**; vòng quỹ đạo **Spin** 14s lặp vô hạn |
+| `.glass` | hình chữ nhật bo góc, nền đen 58%, viền trắng mờ |
+Lite (`L`, `?lite`): tắt hết hiệu ứng. Deck KHÔNG tự tắt theo chế độ "giảm chuyển động" của hệ điều hành. `assets/fx.js` và `gl.js` đã bỏ.
+
+## Nâng cấp giao diện (`assets/pro.css`)
+Nạp sau `fx.css`; không sửa engine. Vẫn chỉ dùng hiệu ứng có sẵn trong PowerPoint:
+| Web | PowerPoint |
+|---|---|
+| `data-t="cover"` | Transition **Cover** (từ phải) |
+| `data-t="split"` | Transition **Split** |
+| `data-t="zoom"` | Transition **Zoom** |
+| `data-t="up"` | Transition **Cover** (từ dưới) |
+| `data-t="circle"` | Transition **Shape → Circle** |
+| `.fxl` / `.fxr` (tiêu đề cột), bấm hiện ở cột trái/phải | **Fly In** từ trái / phải |
+| `.fxz` (icon), bấm hiện ở sơ đồ, số liệu, nhóm thành viên | **Zoom** (Entrance) |
+| Con số nảy 1 lần; mũi tên sơ đồ nhấp nháy | **Pulse** (Emphasis) |
+| Thanh so sánh tốc độ dâng | **Wipe** từ trái |
+Hình vẽ SVG (`<svg class="sc">` đáy mỗi slide): `a-fade/a-up/a-grow/a-zoom/a-draw` = Fade/Float/Grow/Zoom/Wipe; `a-spin` = Spin; `a-drift/a-sea/a-bob/a-swim` = Motion Path Lines; `a-smoke/a-rain/a-flash` = Fade lặp.
+Màu nền + màu nhấn theo chủ đề (`t-blue`, `t-team`, `t-nat`, `t-eco`, `t-soc`, `t-vn`); cũ: `t-nat` (xanh ngọc), `t-eco` (vàng), `t-soc` (cam), `t-vn` (đỏ). `data-wm` = chữ chìm góc phải dưới.
+
+## Hiệu ứng port từ deck Toán cổ đại (`assets/fx3.js` + `assets/fx3.css`)
+Nạp **trước** `engine.js` (engine gọi `FX.enter` / `FX.step`). Gỡ 2 thẻ fx3 trong deck là về như cũ.
+- Chuyển slide 3D (`data-t`): `cube slice fold lens iris curtain drift diag warp blinds book` (engine tự gắn `in-*`/`out-*` cho 2 slide).
+- Hạt nền theo chủ đề (canvas), nổ tia lửa + vòng sóng mỗi lần bấm, tia sáng quét mỗi lần sang slide, đèn rọi + parallax theo chuột, thẻ nghiêng 3D theo chuột.
+- `class="split"` trên h1: chữ rơi từng chữ rồi nháy sáng. `data-finale="1"`: pháo hoa/hoa giấy khi vào slide.
+- Khối bấm hiện: `sx-rub` (dẻo), `sx-drop` (rơi nảy), `sx-r3d` (trồi 3D), `sx-tilt`. Tiêu đề/icon: `fxflip`, `fxdrop`. Chữ `<b>` được tô bút dạ sau khi hiện.
+- Số chạy: `<span class="cnt" data-to="1.09" data-dec="2">`.
+- Không tự tắt theo "giảm chuyển động" của hệ điều hành; phím `L` tắt hết. Các hiệu ứng này (blur, 3D, canvas) không còn khớp PowerPoint 1-1.
+- `engine.js`: chỉ đổi thời gian dọn class `leave` từ 1000 → 1500ms để chuyển slide 3D không bị cắt.
+
+## Nền riêng từng phần (`<svg class="bg">` đầu mỗi slide, CSS trong `pro.css`)
+Bìa/kết: sao nhấp nháy, cực quang, sao băng. Thành viên: chòm sao nối nhau. Mục lục/tổng quan/số liệu: bầu trời, mây trôi, nắng (tổng quan có vòng nhiệt, số liệu có đường nhiệt độ tăng). Tự nhiên + tổng kết: núi sương, tia nắng xuyên rừng. Kinh tế: hoàng hôn sa mạc, hơi nóng, đất nứt. Xã hội: thành phố đêm, cửa sổ nhấp nháy, vòng nhịp tim. Việt Nam: mây bão, mưa, sét. Lite (`L`) tắt chuyển động nền.
+
+## Nâng cấp nền + chuyển slide (`assets/fx4.css` + `assets/fx4.js`)
+Lớp THÊM, không sửa `engine.js` / `fx3.js`. Nạp `fx4.css` sau `fx3.css`; nạp `fx4.js` **sau `fx3.js`, trước `engine.js`** (nó bọc `FX.enter`). Gỡ 2 thẻ fx4 trong deck là về như cũ. Phím `L` (Lite) tắt hết.
+- 5 kiểu chuyển slide mới (`data-t`): `tide` (nước dâng: mép sóng trồi lên, dùng ở slide ĐBSCL), `melt` (băng tan: mép mờ quét từ trên xuống, slide Tự nhiên), `burn` (nóng lên: vòng sáng mở từ giữa, slide cũ ngả cháy, slide Số liệu), `push` (đẩy, slide Nội dung), `flip` (lật thẻ 3D, slide Đời sống). Có chiều lùi (`rev`).
+- Nền mỗi slide thêm lớp `.fx4l`: quầng sáng trôi chậm (màu theo chủ đề `t-*`) + đường đồng mức kiểu bản đồ địa hình, sinh bằng toán (mỗi slide một hình), vẽ dần ra khi vào slide. Trên sân khấu thêm viền tối nhẹ (`#fx4vig`) và hạt mịn phim (`#fx4grain`).
 
 ## Điều khiển
-- `→ ↓ Space Enter` / chạm phải / vuốt trái: bước tiếp (hiện dần từng phần rồi sang slide)
+- `→ ↓ Space Enter` / chạm bên phải / vuốt trái: bước tiếp (hiện dần rồi sang slide)
 - `← ↑ Backspace` / chạm trái 28% / vuốt phải: lùi
-- `F` toàn màn hình · `G` mục lục · `B` tối màn hình · `Home/End`
-- Điện thoại: tự xoay ngang khi cầm dọc; bấm "Bắt đầu" để vào toàn màn hình (trình duyệt bắt buộc có thao tác chạm).
-- iPhone Safari không có Fullscreen API: dùng "Thêm vào MH chính" để chạy toàn màn hình.
+- `F` toàn màn hình · `B` tối màn hình · `L` Lite (máy yếu, cũng `?lite`) · `Home/End`
 
-## Thêm deck
-Copy `decks/toan-co-dai.html`, sửa các `<section class="slide">`, rồi thêm 1 thẻ `<a class="d">` vào `index.html`.
-- `data-t="slide|fade|zoom|flip|rise|spin|blur"`: hiệu ứng chuyển trang
-- `data-step`: hiện dần theo từng lần bấm
-- `fx-fade|up|down|left|right|zoom|spin|reveal` + `d1..d8`: hiệu ứng + độ trễ
-- `<path class="draw">`: đường tự vẽ; `<polygon class="morph" data-shapes="6,12,24,48,96">`: biến hình đa giác
+## Chạy thử local
+`./test.sh` (hoặc `bash test.sh`): chạy `python -m http.server 2011` và tự mở `http://localhost:2011`. Ctrl+C để dừng.
 
-## Nền & hình
-- `assets/art.js` tự chèn nền SVG động theo class slide: `eg` (Ai Cập), `cn` (Trung Hoa), `in` (Ấn Độ), `dark`. Slide không có class → `eg`. Thêm `data-noart="1"` để tắt.
-- Chân dung: `assets/img/*.jpg` + khung `portrait pf-eg|pf-cn|pf-in`.
-
-## Decks
-- `decks/lich-su-a1.html` - Lịch sử A1: Hy Lạp & La Mã (theme `gr`/`ro`/`nv` in `assets/classic.css`, art in `assets/art.js`). Ghim đầu `index.html` bằng class `pin`.
-- `decks/toan-co-dai.html` - Toán cổ đại.
-
-## Tải về (pptx)
-
-Tab "Tải về" ở trang chủ trỏ tới `downloads/lich-su-a1.pptx`. Tạo lại: chạy `node tools/extract.js lich-su-a1 18` (Playwright, chụp nền + từng khối), rồi `python3 tools/build.py lich-su-a1 downloads/lich-su-a1.pptx kich-ban.txt` (python-pptx). Chữ là ảnh, không sửa được trong PowerPoint.
-
-## Lite mode
-
-Máy yếu / Win 7: phím `L`, nút Lite ở thanh dưới, hoặc `decks/x.html?lite`. Tắt nền động, glow, blur, bóng; hiệu ứng thành fade 0.2s. Nhớ lựa chọn bằng localStorage.
-
-## Deck A1 (Phục hưng)
-
-Chỉ còn khoa học-kĩ thuật / tư tưởng / ý nghĩa. Chuyển slide mới: iris, curtain, drift, diag, warp, blinds, book (engine.css). Nền mới: `rn` vũ trụ, `rm` xưởng cơ khí, `rl` ánh nến (art.js + renaissance.css). pptx đã làm lại cho bản Phục hưng (`node tools/extract.js lich-su-a1 7` rồi `python3 tools/build.py lich-su-a1 downloads/lich-su-a1.pptx kich-ban.txt`).
-
-Deck Toán cũng có pptx: `node tools/extract.js toan-co-dai 14` rồi `python3 tools/build.py toan-co-dai downloads/toan-co-dai.pptx`. Deck Toán đã dùng chuyển slide mới, chữ rơi, thẻ nghiêng 3D, nền thêm đèn lồng / bụi / sao.
-
-## Nâng cấp hiệu ứng v2 (`assets/fx2.css` + `assets/fx2.js`)
-
-Lớp hiệu ứng thêm vào, dùng chung cho cả 2 bài. Gỡ 2 thẻ `<link>`/`<script>` của fx2 là bài quay về như cũ.
-
-**Chuyển slide mới** (`data-t="..."`): `cube` (khối lập phương 3D), `slice` (8 dải dọc), `fold` (gập từ dưới lên), `lens` (vòng tròn mở từ góc dưới phải). Đều có bản chạy ngược khi bấm lùi.
-
-**Hiệu ứng xuất hiện mới** (class, dùng được với `d1..d8` và `data-step`): `fx-flipx` (lật từ trên xuống), `fx-rubber` (co giãn dẻo), `fx-drop` (rơi và nảy), `fx-rise3d` (trồi lên theo chiều sâu). Thẻ `.card` không gắn fx sẽ tự luân phiên up / flipx / rubber.
-
-**Tự động, không cần sửa nội dung bài**
-- Gạch chân tiêu đề h2 tự vẽ, có vệt sáng chạy.
-- Chữ `<b>` được tô bút dạ lần lượt (chữ trong `data-step` chỉ tô sau khi bấm hiện).
-- Chữ tiêu đề lớn `.split` nháy sáng gợn sóng sau khi rơi xuống.
-- Hạt nền theo theme: bụi sao (`rn`, `dark`), tia lửa (`rm`), tàn lửa (`rl`), bụi vàng (`eg`, `in`), cánh hoa (`cn`).
-- Mỗi lần bấm hiện một khối: vòng sóng + nổ tia lửa tại khối đó.
-- Mỗi lần sang slide: tia sáng chéo quét ngang.
-- Parallax nền theo chuột và đèn rọi mềm bám con trỏ (chỉ khi có chuột; tự tắt khi đứng yên).
-- Thanh tiến trình có đầu sao phát sáng.
-
-**Thuộc tính tùy chọn trên `<section class="slide">`**
-- `data-fx="stardust|embers|sparks|dust|petals|none"`: ép kiểu hạt nền.
-- `data-finale="1"`: bắn pháo hoa / hoa giấy khi vào slide (đang dùng ở slide "Cảm ơn" của cả 2 bài).
-
-**Tắt hiệu ứng mới**: Lite (`L`, nút Lite, `?lite`) hoặc hệ điều hành bật "giảm chuyển động" sẽ tắt toàn bộ canvas hạt, parallax, đèn rọi, vòng sóng.
-
-**Sửa nhỏ trong engine.js**: có 2 điểm gọi `FX.enter` / `FX.step`; thời gian dọn class chuyển slide giờ tính theo từng kiểu (trước đây warp/book bị cắt cụt 150–300ms); file pptx trong `downloads/` chưa được tạo lại (chữ là ảnh, không có hiệu ứng mới).
+## Bật Pages & đẩy lên
+Settings → Pages → Deploy from branch → `main` / `(root)`. Link: `https://<user>.github.io/2zer011-slide/`
+Đẩy code bằng `push.sh` (copy từ repo cũ vào gốc repo này).
