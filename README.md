@@ -89,6 +89,8 @@ Chỉ deck `dia-chuyen-de-10a8-bai-10-2-phan-iii.html` nạp 2 file này (và c�
 - Mỗi lần bấm hiện 1 khối: cửa sổ các tòa nhà sáng lên một nhịp (class `ping`), vòng sóng đổi sang xanh neon.
 - Icon góc phải mỗi slide đổi theo chủ đề đô thị (tòa nhà, biểu đồ tròn, tháp, nhà ổ chuột, mũi tên đi – về, mạng lưới, tia chớp).
 
+- **Sửa lỗi nháy màu khi chuyển slide**: `fx3.css` dùng mặt nạ lặp bằng ô đặc nối liền nhau cho `blinds` và `slice`, nên cả slide mới hiện ra cùng lúc sau ~0,45s (đổi màu cả màn hình trong một khung hình). Cuối `urban.css` có đoạn ghi đè thay bằng quét `clip-path` mượt, chỉ áp dụng deck Bài 10.2 (deck 10.1 giữ nguyên).
+
 ## Điều khiển
 - `→ ↓ Space Enter` / chạm bên phải / vuốt trái: bước tiếp (hiện dần rồi sang slide)
 - `← ↑ Backspace` / chạm trái 28% / vuốt phải: lùi
