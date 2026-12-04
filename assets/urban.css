@@ -1,0 +1,108 @@
+/* urban.css - GIAO DIEN "DO THI" rieng cho deck Bai 10.2. Chi ap dung khi <body class="urban">; deck khac khong nap file nay.
+   Nap SAU fx4.css. Di kem urban.js. Gom: bang mau thanh pho ve dem (theo chu de t-*), hieu ung canh nen, chuyen slide skyline/lane.
+   Go the <link> + <script> urban trong deck va bo class "urban" o <body> la ve nhu cu. Phim L (Lite) tat chuyen dong. */
+
+/* ===== MAU NEN: ve dem thanh pho, mau nhan van theo chu de t-* cu ===== */
+.urban .slide{background:linear-gradient(180deg,#070b24 0%,#1b1f5e 46%,#6b3a8c 80%,#ff9a6a 100%)}
+.urban .slide.t-blue{background:linear-gradient(180deg,#061236 0%,#123a86 58%,#4a8fe0 100%)}
+.urban .slide.t-team{background:linear-gradient(180deg,#0b0828 0%,#2a1a6b 62%,#6a3fb0 100%)}
+.urban .slide.t-nat{background:radial-gradient(ellipse at 82% 96%,#0f6a78 0%,rgba(15,106,120,0) 58%),linear-gradient(180deg,#031820 0%,#06303a 100%)}
+.urban .slide.t-eco{background:linear-gradient(180deg,#160c06 0%,#4a2a0c 56%,#c47a1e 100%)}
+.urban .slide.t-soc{background:linear-gradient(180deg,#150818 0%,#4a1535 56%,#d0574a 100%)}
+.urban .slide.t-vn{background:linear-gradient(180deg,#12070d 0%,#5a1a22 56%,#f08a3a 100%)}
+.urban .slide[data-urb="dawn"]{background:linear-gradient(180deg,#14224f 0%,#5b6fb8 46%,#ffb27a 86%,#ffd9a0 100%)}
+.urban .slide[data-urb="night"]{background:linear-gradient(180deg,#050a1a 0%,#0c1a3a 70%,#17306a 100%)}
+.urban .slide[data-urb="neon"]{background:linear-gradient(180deg,#07031a 0%,#220a52 58%,#ff3d9a 100%)}
+.urban .slide[data-urb="commute"]{background:linear-gradient(90deg,#050d10 0%,#0a1520 38%,#2a1230 78%,#7a3044 100%)}
+.urban .slide .fx4l{--a:#6fe0ff;--b:#ffb85a}
+.urban .slide.t-nat .fx4l{--a:#5fffd0;--b:#ffd27a}
+.urban .slide.t-eco .fx4l{--a:#ffb347;--b:#ff7a3a}
+.urban .slide.t-soc .fx4l{--a:#ff9bb0;--b:#ffb36b}
+.urban .slide.t-vn .fx4l{--a:#ffb07a;--b:#7fd0ff}
+/* ban do duong pho thay cho duong dong muc: troi cham, ve dan ra */
+.urban .slide.on .fx4l svg{animation:uMap 70s ease-in-out infinite alternate;opacity:.2}
+@keyframes uMap{from{transform:translate(-18px,-8px) scale(1.02)}to{transform:translate(18px,10px) scale(1.06)}}
+/* cham cham tren nen thay bang luoi o cua so */
+.urban .slide::before{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:linear-gradient(135deg,transparent 30%,#000);mask-image:linear-gradient(135deg,transparent 30%,#000)}
+
+/* ===== CANH NEN: cua so den, den bao, may bay, xe ===== */
+.urb .w0{fill:#ffd27a;opacity:.82}
+.urb .w1{fill:#8fe9ff;opacity:.72}
+.urb .w2,.urb .w3,.urb .w4{fill:#ffe6a8;opacity:.9}
+.urb .bk{fill:#ff5d73}
+.slide.on .urb .w2{animation:uW 4.6s ease-in-out infinite}
+.slide.on .urb .w3{animation:uW 6.8s ease-in-out -2s infinite}
+.slide.on .urb .w4{animation:uW 9.3s ease-in-out -5s infinite}
+.slide.on .urb .bk{animation:uBk 2s ease-in-out infinite}
+@keyframes uW{0%,100%{opacity:.06}42%,62%{opacity:.95}}
+@keyframes uBk{0%,100%{opacity:.15}50%{opacity:1}}
+/* bam hien 1 khoi: cua so sang len 1 nhip */
+.slide.ping .urb .w0,.slide.ping .urb .w1{animation:uPing 1.2s ease-out}
+.slide.ping .urb .w2,.slide.ping .urb .w3,.slide.ping .urb .w4{animation:uPing 1.2s ease-out}
+@keyframes uPing{0%{opacity:.8}28%{opacity:1;fill:#fff}100%{opacity:.8}}
+.urb *{transform-box:fill-box}
+.slide.on .u-tw{animation:uTw 3.2s ease-in-out infinite}
+@keyframes uTw{0%,100%{opacity:.03}50%{opacity:.2}}
+.u-tw{opacity:.1}
+.slide.on .u-fly{animation:uFly linear infinite;opacity:0}
+@keyframes uFly{0%{transform:translate(-120px,0);opacity:0}6%{opacity:1}94%{opacity:1}100%{transform:translate(1420px,-50px);opacity:0}}
+.slide.on .u-cr{animation:uCarR linear infinite}
+.slide.on .u-cl{animation:uCarL linear infinite}
+@keyframes uCarR{from{transform:translateX(-340px)}to{transform:translateX(1640px)}}
+@keyframes uCarL{from{transform:translateX(1640px)}to{transform:translateX(-340px)}}
+.u-cr,.u-cl{transform:translateX(-400px)}
+.slide.on .u-dash{animation:uDash 1.2s linear infinite}
+@keyframes uDash{to{stroke-dashoffset:-50}}
+.slide.on .u-pulse{animation:uPulse 5s linear infinite}
+@keyframes uPulse{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.slide.on .u-ring{transform-origin:50% 50%;animation:uRing 6.6s ease-out infinite;opacity:0}
+@keyframes uRing{0%{opacity:.8;transform:scale(.1)}100%{opacity:0;transform:scale(1.15)}}
+.slide.on .u-smoke{animation:uSmoke 6s ease-out infinite;opacity:0}
+@keyframes uSmoke{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.35}100%{opacity:0;transform:translate(26px,-90px) scale(3.2)}}
+.slide.on .u-rain{animation:uRain 2.6s ease-out infinite;opacity:0}
+@keyframes uRain{0%{opacity:.8;r:1}100%{opacity:0;r:20}}
+.slide.on .u-sunrise{animation:uSun 3.2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes uSun{from{transform:translateY(110px)}to{transform:none}}
+.lite .urb *,.lite .emb *{animation:none!important}
+.lite .urb .u-fly,.lite .urb .u-cr,.lite .urb .u-cl,.lite .urb .u-ring,.lite .urb .u-smoke,.lite .urb .u-rain,.lite .emb .mig{display:none}
+
+/* ===== BIEU TUONG BIA / KET (thay dia cau) ===== */
+html body.urban #stage .slide>.emb{position:absolute;right:60px;top:92px;width:470px;height:470px;z-index:1;opacity:.96}
+.embsvg{width:100%;height:100%;overflow:visible}
+.embsvg .emb-t{transform-box:fill-box;transform-origin:50% 100%}
+.slide.on .emb-t{animation:uRise 1.2s cubic-bezier(.2,.85,.25,1) both}
+@keyframes uRise{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+.slide.on .emb .w2{animation:uW 4.6s ease-in-out infinite}
+.slide.on .emb .bk{animation:uBk 2s ease-in-out infinite}
+.embsvg .w0{fill:#ffd27a;opacity:.85}.embsvg .w2{fill:#ffe6a8;opacity:.9}.embsvg .bk{fill:#ff5d73}
+.embsvg .emb-halo{transform-box:view-box;transform-origin:50% 50%}
+
+/* ===== VAT LIEU GIAO DIEN ===== */
+.fxring{border-color:rgba(120,235,255,.95)!important;box-shadow:0 0 18px rgba(120,235,255,.8),inset 0 0 14px rgba(120,235,255,.5)!important}
+#fxsweep{background:linear-gradient(100deg,rgba(255,255,255,0),rgba(190,240,255,.32),rgba(255,255,255,0))}
+/* mini game: doi mau nau sang hop nen neon */
+.urban .gm .gr,.urban .gm .gq{background:#150a3a;border-color:rgba(255,120,220,.4);border-left-color:#36e6ff}
+.urban .gm .gb i{background:#36e6ff}
+.urban .gm .gn,.urban .gm .gr .go{color:#36e6ff}
+.urban .gm .ga{background:#0c3a52;border-color:#36e6ff}
+.urban .slide[data-urb="neon"] .glass{background:rgba(14,6,44,.86)}
+
+/* ===== CHUYEN SLIDE MOI: skyline (duong chan troi nhu len) / lane (dai den xe quet ngang) ===== */
+.in-skyline{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201280%201440%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20d=%27M0%201440V700V598H52V653V584H130V653V569H176V676V583H216V653V617H231V587H243V617H252V687V661H330V664V594H408V659V638H444V693V608H474V685V575H489V545H501V575H510V681V669H539V639H571V669H594V679V652H664V700V580H704V683V674H756V654V667H834V671V667H898V692V640H976V672V676H1046V655V576H1110V694V674H1188V674V565H1210V535H1230V565H1246V672V589H1324V663V700H1280V1440Z%27%20fill=%27black%27/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201280%201440%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20d=%27M0%201440V700V598H52V653V584H130V653V569H176V676V583H216V653V617H231V587H243V617H252V687V661H330V664V594H408V659V638H444V693V608H474V685V575H489V545H501V575H510V681V669H539V639H571V669H594V679V652H664V700V580H704V683V674H756V654V667H834V671V667H898V692V640H976V672V676H1046V655V576H1110V694V674H1188V674V565H1210V535H1230V565H1246V672V589H1324V663V700H1280V1440Z%27%20fill=%27black%27/%3E%3C/svg%3E");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 200%;mask-size:100% 200%;animation:uSkyIn 1.5s cubic-bezier(.55,.05,.25,1) both}
+.out-skyline{animation:uSkyOut 1.5s ease both}
+@keyframes uSkyIn{from{-webkit-mask-position:0 -100%;mask-position:0 -100%}to{-webkit-mask-position:0 100%;mask-position:0 100%}}
+@keyframes uSkyOut{from{opacity:1;transform:none;filter:none}to{opacity:.5;transform:translateY(-2.5%) scale(1.02);filter:brightness(.7)}}
+.rev.in-skyline{-webkit-mask-image:none;mask-image:none;animation:uFadeIn .9s ease both}
+.rev.out-skyline{animation:uSkyOutR .9s ease both}
+@keyframes uFadeIn{from{opacity:0;transform:translateY(-3%)}to{opacity:1;transform:none}}
+@keyframes uSkyOutR{from{opacity:1}to{opacity:0;transform:translateY(4%)}}
+.in-lane{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 50%,transparent 66%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 50%,transparent 66%,transparent 100%);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:300% 100%;mask-size:300% 100%;animation:uLaneIn 1.25s cubic-bezier(.5,.05,.3,1) both}
+.out-lane{animation:uLaneOut 1.25s ease both}
+@keyframes uLaneIn{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes uLaneOut{from{opacity:1;filter:none}to{opacity:.4;filter:brightness(.6);transform:translateX(-4%)}}
+.rev.in-lane{-webkit-mask-image:linear-gradient(270deg,#000 0,#000 50%,transparent 66%,transparent 100%);mask-image:linear-gradient(270deg,#000 0,#000 50%,transparent 66%,transparent 100%);animation-name:uLaneInR}
+.rev.out-lane{animation-name:uLaneOutR}
+@keyframes uLaneInR{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+@keyframes uLaneOutR{from{opacity:1;filter:none}to{opacity:.4;filter:brightness(.6);transform:translateX(4%)}}
+
+.urban .slide.cover .meta,.urban .slide.end .meta{color:#f4f7ff;text-shadow:0 2px 10px rgba(5,5,30,.9)}

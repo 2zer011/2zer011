@@ -80,6 +80,15 @@ Lớp THÊM, không sửa `engine.js` / `fx3.js`. Nạp `fx4.css` sau `fx3.css`;
 - 5 kiểu chuyển slide mới (`data-t`): `tide` (nước dâng: mép sóng trồi lên, dùng ở slide ĐBSCL), `melt` (băng tan: mép mờ quét từ trên xuống, slide Tự nhiên), `burn` (nóng lên: vòng sáng mở từ giữa, slide cũ ngả cháy, slide Số liệu), `push` (đẩy, slide Nội dung), `flip` (lật thẻ 3D, slide Đời sống). Có chiều lùi (`rev`).
 - Nền mỗi slide thêm lớp `.fx4l`: quầng sáng trôi chậm (màu theo chủ đề `t-*`) + đường đồng mức kiểu bản đồ địa hình, sinh bằng toán (mỗi slide một hình), vẽ dần ra khi vào slide. Trên sân khấu thêm viền tối nhẹ (`#fx4vig`) và hạt mịn phim (`#fx4grain`).
 
+## Giao diện "Đô thị" riêng cho deck Bài 10.2 (`assets/urban.css` + `assets/urban.js`)
+Chỉ deck `dia-chuyen-de-10a8-bai-10-2-phan-iii.html` nạp 2 file này (và có `<body class="urban">`); deck 10.1 giữ nguyên nền/hiệu ứng cũ. Lớp THÊM, không sửa engine / fx3 / fx4. Nạp `urban.css` sau `fx4.css`; nạp `urban.js` **sau `fx4.js`, trước `engine.js`**. Gỡ 2 thẻ urban + bỏ class `urban` là về như cũ. Phím `L` (Lite) tắt chuyển động nền.
+- **Cảnh nền mỗi slide** (thuộc tính `data-urb` trên `<section>`, sinh bằng toán, mỗi slide một hình): `dusk` (thành phố hoàng hôn, trăng, máy bay) · `rise` (nhà cao dần) · `grid` (bản đồ ô phố, xung nhịp chạy theo đường) · `ring` (vòng đai đô thị lan ra) · `crowd` (dân cư đổ về trung tâm) · `mega` (siêu đô thị, đèn báo đỏ) · `informal` (khu ở tự phát trên đồi, dây điện, khói) · `commute` (nông thôn → đô thị, xe chạy về phía thành phố) · `network` (đô thị trung tâm – vệ tinh, xung truyền theo đường nối) · `vn` (tháp cao, dòng xe máy) · `dawn` (bình minh, chim bay) · `neon` (mini game: sàn lưới neon) · `night` (phố đêm yên tĩnh, đèn đường).
+- Cửa sổ tòa nhà nhấp nháy, đèn báo đỏ trên đỉnh, xe chạy trên đường, vạch kẻ đường chạy; đường chân trời phía trước xê dịch theo chuột (parallax của fx3).
+- Đường đồng mức của fx4 được thay bằng **bản đồ đường phố** vẽ dần ra. Địa cầu ở bìa/kết được thay bằng **tòa nhà mọc lên + dân cư đổ về** (`<div class="emb">`).
+- Chuyển slide mới (`data-t`): `skyline` (đường chân trời trồi lên và hé lộ slide mới), `lane` (dải đèn xe quét ngang). Các kiểu cũ (`push`, `blinds`, `slice`, `diag`, `iris`, `cover`, `flip`, `up`) vẫn dùng.
+- Mỗi lần bấm hiện 1 khối: cửa sổ các tòa nhà sáng lên một nhịp (class `ping`), vòng sóng đổi sang xanh neon.
+- Icon góc phải mỗi slide đổi theo chủ đề đô thị (tòa nhà, biểu đồ tròn, tháp, nhà ổ chuột, mũi tên đi – về, mạng lưới, tia chớp).
+
 ## Điều khiển
 - `→ ↓ Space Enter` / chạm bên phải / vuốt trái: bước tiếp (hiện dần rồi sang slide)
 - `← ↑ Backspace` / chạm trái 28% / vuốt phải: lùi
